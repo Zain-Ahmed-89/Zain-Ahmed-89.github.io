@@ -20,14 +20,14 @@ a{color:inherit;text-decoration:none}
   color:#1d1f20;
 }
 
-/* Xbox 360 backdrop: misty bloom at top-center fading to mid-grey edges.
+/* Xbox 360 backdrop: dark grey at the top, fading to a misty glow at the bottom.
    Fixed to the window so the fade looks the same on long pages. */
-body{background:#9a9da0}
+body{background:#c4c6c8}
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;
   background:
-    radial-gradient(58% 62% at 50% 8%,rgba(255,255,255,.42),rgba(255,255,255,.17) 48%,rgba(255,255,255,0) 100%),
-    radial-gradient(95% 115% at 50% 30%,#c9cbcd 0%,#b7babc 38%,#9a9da0 72%,#808387 100%);
+    radial-gradient(75% 60% at 50% 100%,rgba(255,255,255,.6),rgba(255,255,255,0) 100%),
+    linear-gradient(180deg,#5f6265 0%,#74777a 18%,#9b9ea1 48%,#c0c2c4 76%,#d6d8d9 100%);
 }
 
 /* ---------- top bar ---------- */
@@ -119,6 +119,50 @@ a.card:hover{background:rgba(22,24,26,.86)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .chips li{padding:8px 14px;border-radius:2px;background:#107C10;color:#fff;font-size:14px;font-weight:600}
 
+/* ---------- project showcase ---------- */
+.projects{display:grid;gap:14px}
+.project{padding:24px 26px 26px;background:rgba(22,24,26,.82)}
+.project h2{font-size:26px;font-weight:300}
+.project h3{margin:22px 0 0;font-size:15px;font-weight:700;color:#fff}
+.project .lead{max-width:75ch;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.stats li{padding:12px 14px 14px;border-radius:2px;background:#107C10;color:#fff;font-size:13px;line-height:1.4}
+.stats strong{display:block;font-size:30px;font-weight:300;line-height:1.2}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:start}
+.finds{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.55;color:#d7dadb}
+.finds li{margin-top:6px}
+.finds li::marker{color:#5cc45c}
+.finds b{color:#fff;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:2px;background:#107C10;color:#fff;font-size:14px;font-weight:600}
+.links a:hover{background:#159615}
+
+/* column chart: key years are labelled, the rest show their value on hover */
+figure{margin:22px 0 0}
+figcaption b{display:block;font-size:15px;color:#fff}
+figcaption span{font-size:13px;color:#c3c7c9}
+.cols{display:grid;grid-template-columns:repeat(7,1fr);height:230px;margin-top:14px;font-size:12.5px;color:#d7dadb;text-align:center;font-variant-numeric:tabular-nums}
+.col{display:grid;grid-template-rows:1fr auto;position:relative}
+.cbar{align-self:end;justify-self:center;width:min(28px,62%);height:calc((100% - 22px) * var(--v) / 100);border-radius:4px 4px 0 0;background:#3fae3f;grid-row:1;grid-column:1}
+.cval{align-self:end;grid-row:1;grid-column:1;margin-bottom:calc((230px - 26px - 22px) * var(--v) / 100 + 2px);opacity:0;color:#fff;font-weight:600}
+.cyr{grid-row:2;height:26px;padding-top:6px;border-top:1px solid rgba(255,255,255,.3)}
+.col.key .cval,.col:hover .cval{opacity:1}
+.col:hover .cbar{background:#62cc62}
+
+/* metric table with bars */
+.metrics{width:100%;margin-top:10px;border-collapse:collapse;font-size:14px;color:#d7dadb}
+.metrics th{padding:7px 10px 7px 0;text-align:left;font-weight:600;color:#fff}
+.metrics thead th{font-size:12.5px;color:#c3c7c9;border-bottom:1px solid rgba(255,255,255,.3)}
+.metrics .num{padding-right:18px;text-align:right;font-variant-numeric:tabular-nums}
+.metrics .barcell{width:52%;white-space:nowrap}
+.hbar{display:inline-block;vertical-align:middle;width:calc((100% - 56px) * var(--v) / 21);height:14px;border-radius:0 4px 4px 0;background:#3fae3f}
+.hval{margin-left:8px;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+
+.poster{display:block;margin-top:22px;border-radius:2px;overflow:hidden;background:#107C10;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.poster img{display:block;width:100%;height:auto}
+.poster span{display:block;padding:11px 14px;font-size:14px;font-weight:600;color:#fff}
+.poster:hover{box-shadow:0 0 0 3px #fff,0 8px 22px rgba(0,0,0,.45)}
+
 /* ---------- bottom bar ---------- */
 .bar{display:flex;align-items:center;gap:26px;padding:12px 28px 16px 96px;color:#1d1f20;font-size:15px;font-weight:600}
 .btn{display:flex;align-items:center;gap:9px;min-height:44px}
@@ -143,8 +187,8 @@ a.card:hover{background:rgba(22,24,26,.86)}
 .toast strong{display:block;font-size:14px;font-weight:700}
 
 /* ---------- focus ---------- */
-.nav a:focus-visible,.me:focus-visible,.back:focus-visible,.card:focus-visible,.bar a:focus-visible{
-  outline:3px solid #107C10;outline-offset:3px;border-radius:2px;
+.nav a:focus-visible,.me:focus-visible,.back:focus-visible,.card:focus-visible,.bar a:focus-visible,.links a:focus-visible,.poster:focus-visible{
+  outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #107C10;border-radius:2px;
 }
 
 /* ---------- smaller screens ---------- */
@@ -165,6 +209,9 @@ a.card:hover{background:rgba(22,24,26,.86)}
   .tile{grid-area:auto}
   .hero{grid-column:span 2;grid-row:span 1;order:-1}
   .head h1{font-size:30px}
+  .project{padding:20px 18px 22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:minmax(0,1fr)}
   .bar{flex-wrap:wrap;gap:4px 22px;padding:10px 16px 16px}
 }
 

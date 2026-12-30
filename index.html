@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zain Ahmed</title>
 <meta name="description" content="Zain Ahmed, Data Science student at the University of Michigan. Experience, projects, education and contact.">
-<meta name="theme-color" content="#b7babc">
+<meta name="theme-color" content="#686b6e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23107C10'/%3E%3Ctext x='32' y='42' font-family='sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff'%3EZA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -123,17 +123,84 @@
       <!-- PROJECTS -->
       <section data-view="projects" hidden>
         <div class="head"><a class="back" href="#home">← Home</a><h1 tabindex="-1">Projects</h1></div>
-        <div class="cards">
-          <article class="card">
-            <h2>NBA Salary Analysis</h2>
-            <div class="m">Michigan Sports Analytics Society · Python, pandas</div>
-            <p>Analyzed the top 100 highest-paid players against advanced metrics (VORP, Win Shares, BPM, Usage Rate); found on-court metrics explain limited salary variance. Presented at the MSAS Annual Symposium.</p>
-          </article>
-          <article class="card">
+        <div class="projects">
+
+          <article class="card project">
             <h2>Detroit 911 Call Analysis</h2>
-            <div class="m">Data Science Association · R, Shiny, tidyverse</div>
-            <p>Analyzed 2M+ call records for crime patterns and built heat maps of high-risk areas and peak times.</p>
+            <div class="m">Data Science Association · Team project · R, Shiny, tidyverse</div>
+            <p class="lead">Analyzed 2M+ call records from the City of Detroit's open data to find patterns in 911 emergency calls, shooting incidents, and drug and opioid overdoses, and built heat maps of high-risk areas and peak times.</p>
+            <ul class="stats">
+              <li><strong>2M+</strong> call records analyzed</li>
+              <li><strong>5,000+</strong> calls from one intersection, 1,069 of them shooting-related</li>
+              <li><strong>44.5%</strong> drop in shots-fired calls, 2021 to 2024</li>
+              <li><strong>61.24%</strong> of drug deaths involved opioids, on average</li>
+            </ul>
+            <div class="split">
+              <div>
+                <h3>Key findings</h3>
+                <ul class="finds">
+                  <li><b>Calls are highly concentrated.</b> Leisure St &amp; W Outer Dr was the most critical spot, with over 5,000 total calls and 1,069 shooting-related incidents.</li>
+                  <li><b>Shootings cluster in a few places.</b> The top 5 locations account for a large share of incidents in the hotspot data.</li>
+                  <li><b>Hotspots sit near hospitals.</b> Mapping showed a visible correlation between hospital locations and 911 call density, particularly for shootings: a case for placing violence intervention programs near these high-demand areas.</li>
+                  <li><b>Opioids drive overdose deaths.</b> Total drug deaths and opioid deaths move almost together (correlation 0.99), with a critical acceleration in 2015–2016, when opioid deaths rose 62% in one year.</li>
+                  <li><b>General Disturbance is the most frequent call type,</b> a high volume of quality-of-life and public nuisance incidents that strain police resources.</li>
+                </ul>
+              </div>
+              <figure>
+                <figcaption><b>Shots-fired 911 calls in Detroit</b><span>Down 44.5% since 2021, when targeted funding and violence intervention programs were introduced</span></figcaption>
+                <div class="cols" role="img" aria-label="Shots-fired 911 calls per year. 2018: 6,512, 2019: 6,917, 2020: 10,569, 2021: 8,042, 2022: 6,872, 2023: 5,890, 2024: 4,466.">
+                  <span class="col" style="--v:61.6"><span class="cval">6,512</span><span class="cbar"></span><span class="cyr">2018</span></span>
+                  <span class="col" style="--v:65.4"><span class="cval">6,917</span><span class="cbar"></span><span class="cyr">2019</span></span>
+                  <span class="col key" style="--v:100.0"><span class="cval">10,569</span><span class="cbar"></span><span class="cyr">2020</span></span>
+                  <span class="col key" style="--v:76.1"><span class="cval">8,042</span><span class="cbar"></span><span class="cyr">2021</span></span>
+                  <span class="col" style="--v:65.0"><span class="cval">6,872</span><span class="cbar"></span><span class="cyr">2022</span></span>
+                  <span class="col" style="--v:55.7"><span class="cval">5,890</span><span class="cbar"></span><span class="cyr">2023</span></span>
+                  <span class="col key" style="--v:42.3"><span class="cval">4,466</span><span class="cbar"></span><span class="cyr">2024</span></span>
+                </div>
+              </figure>
+            </div>
+            <h3>Toolkit</h3>
+            <ul class="finds">
+              <li><b>R &amp; Shiny:</b> primary analysis and visualization, plus the Interactive Drug Trends App.</li>
+              <li><b>Python &amp; SQL:</b> extracting, transforming and cleaning large datasets from the Detroit Open Data Portal.</li>
+              <li><b>Statistical modeling:</b> linear regression and k-means clustering to identify trends and patterns in the call data.</li>
+            </ul>
+            <div class="links">
+              <a href="https://github.com/Zain-Ahmed-89/Detroit-Drug-Trends.github.io" target="_blank" rel="noopener">Drug Trends App code</a>
+              <a href="https://github.com/Zain-Ahmed-89/Hospital-Locations" target="_blank" rel="noopener">Hospital &amp; hotspot analysis</a>
+            </div>
           </article>
+
+          <article class="card project">
+            <h2>NBA Salary Analysis</h2>
+            <div class="m">Michigan Sports Analytics Society · Team project · Python, pandas</div>
+            <p class="lead">Analyzed the top 100 highest-paid players of the 2024–25 season against four advanced metrics (VORP, Win Shares, BPM, Usage Rate) to see which tracks salary most closely. On-court metrics explain limited salary variance. Presented at the MSAS Annual Symposium.</p>
+            <div class="split">
+              <div>
+                <h3>How much of salary does each metric explain?</h3>
+                <table class="metrics">
+                  <thead><tr><th scope="col">Metric</th><th scope="col" class="num">r</th><th scope="col">Variance explained (R²)</th></tr></thead>
+                  <tbody>
+                  <tr><th scope="row">Box Plus/Minus</th><td class="num">0.46</td><td class="barcell"><span class="hbar" style="--v:21.0"></span><span class="hval">21.0%</span></td></tr>
+                  <tr><th scope="row">Usage Rate</th><td class="num">0.46</td><td class="barcell"><span class="hbar" style="--v:20.9"></span><span class="hval">20.9%</span></td></tr>
+                  <tr><th scope="row">VORP</th><td class="num">0.35</td><td class="barcell"><span class="hbar" style="--v:12.3"></span><span class="hval">12.3%</span></td></tr>
+                  <tr><th scope="row">Win Shares</th><td class="num">0.18</td><td class="barcell"><span class="hbar" style="--v:3.4"></span><span class="hval">3.4%</span></td></tr>
+                  </tbody>
+                </table>
+                <h3>Key findings</h3>
+                <ul class="finds">
+                  <li><b>Involvement and efficiency matter most.</b> Usage Rate and Box Plus/Minus are the strongest predictors of a high salary.</li>
+                  <li><b>Winning barely registers.</b> Win Shares has almost no statistical relevance for the league's highest-paid players (p = 0.09).</li>
+                  <li><b>Most of the variance is left unexplained.</b> No single metric accounts for more than about 21%, which points to off-court factors like years of service, market size and contract timing.</li>
+                </ul>
+              </div>
+              <a class="poster" href="nba-salary-poster.pdf" target="_blank" rel="noopener">
+                <img src="nba-salary-poster.jpg" width="1100" height="825" loading="lazy" alt="NBA Player Salary Evaluation poster, with scatter plots of salary against each metric">
+                <span>Open the poster (PDF)</span>
+              </a>
+            </div>
+          </article>
+
         </div>
       </section>
 
