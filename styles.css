@@ -136,8 +136,6 @@ a.card:hover{background:rgba(22,24,26,.86)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:2px;background:#107C10;color:#fff;font-size:14px;font-weight:600}
 .links a:hover{background:#159615}
-.links .alt{background:rgba(255,255,255,.14)}
-.links .alt:hover{background:rgba(255,255,255,.24)}
 .inline{color:#9fd79b;text-decoration:underline;text-underline-offset:2px}
 .inline:hover{color:#fff}
 
