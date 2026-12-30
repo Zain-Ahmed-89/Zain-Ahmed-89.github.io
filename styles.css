@@ -136,6 +136,10 @@ a.card:hover{background:rgba(22,24,26,.86)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:2px;background:#107C10;color:#fff;font-size:14px;font-weight:600}
 .links a:hover{background:#159615}
+.links .alt{background:rgba(255,255,255,.14)}
+.links .alt:hover{background:rgba(255,255,255,.24)}
+.inline{color:#9fd79b;text-decoration:underline;text-underline-offset:2px}
+.inline:hover{color:#fff}
 
 /* column chart: key years are labelled, the rest show their value on hover */
 figure{margin:22px 0 0}
@@ -187,7 +191,7 @@ figcaption span{font-size:13px;color:#c3c7c9}
 .toast strong{display:block;font-size:14px;font-weight:700}
 
 /* ---------- focus ---------- */
-.nav a:focus-visible,.me:focus-visible,.back:focus-visible,.card:focus-visible,.bar a:focus-visible,.links a:focus-visible,.poster:focus-visible{
+.nav a:focus-visible,.me:focus-visible,.back:focus-visible,.card:focus-visible,.bar a:focus-visible,.links a:focus-visible,.inline:focus-visible,.poster:focus-visible{
   outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #107C10;border-radius:2px;
 }
 
